@@ -1,0 +1,25 @@
+{
+  "asset_name": "example_asset_name",
+  "root_origin": [0.0, 0.0, 0.0],
+  "polygon_budget_tris": 25000,
+  "components": [
+    {
+      "name": "Base_Structure",
+      "parent": "Asset_Root",
+      "operation": "create_rounded_box",
+      "dimensions_m": [0.5, 0.5, 0.1],
+      "location_m": [0.0, 0.0, 0.05],
+      "modifiers": ["BEVEL", "WEIGHTED_NORMAL"],
+      "material": "matte_anodized_black",
+      "est_tris": 800,
+      "stage": "blockout"
+    }
+  ],
+  "validation_checks": [
+    "ground_contact_z_zero",
+    "zero_degenerate_faces",
+    "applied_scale_transforms",
+    "uvs_present",
+    "within_poly_budget"
+  ]
+}

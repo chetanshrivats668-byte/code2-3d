@@ -1,0 +1,36 @@
+{
+  "name": "example_asset_name",
+  "category": "furniture",
+  "usage": "game_static",
+  "style": "realistic_hard_surface",
+  "engine": "blender",
+  "seed": 42,
+  "dimensions_m": {
+    "x": 0.65,
+    "y": 0.65,
+    "z": 1.10
+  },
+  "orientation": {
+    "front": "-Y",
+    "up": "+Z",
+    "ground_z": 0.0
+  },
+  "symmetry": {
+    "bilateral_x": true,
+    "radial_count": 0
+  },
+  "mandatory_components": [
+    "primary_structure",
+    "secondary_functional_part"
+  ],
+  "movable_components": [],
+  "materials_required": [
+    "brushed_aluminum",
+    "abs_plastic_matte"
+  ],
+  "poly_budget_tris": 25000,
+  "export_formats": ["glb", "blend"],
+  "assumptions": [
+    "Document every assumed dimension, material finish, and inferred hidden face here."
+  ]
+}

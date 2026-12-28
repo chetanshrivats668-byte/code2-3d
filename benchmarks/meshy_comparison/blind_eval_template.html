@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>code23d vs. Meshy AI — Blind Human Evaluation Harness</title>
+  <style>
+    :root { --bg:#0a0e17; --card:#121826; --border:#243047; --text:#e5e7eb; --muted:#94a3b8; --accent:#38bdf8; --ok:#22c55e; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif; background:var(--bg); color:var(--text); line-height:1.5; padding:1.5rem; }
+    .wrap { max-width:1280px; margin:0 auto; }
+    h1 { margin:0 0 .4rem; font-size:1.8rem; }
+    p { color:var(--muted); margin:.3rem 0 1rem; }
+    .notice { background:rgba(56,189,248,.08); border:1px solid rgba(56,189,248,.3); border-radius:10px; padding:.9rem 1.1rem; font-size:.88rem; margin-bottom:1.25rem; }
+    .card { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:1.25rem; margin-bottom:1.25rem; }
+    .pair { display:grid; grid-template-columns:1fr 1fr; gap:1rem; margin:1rem 0; }
+    @media (max-width:860px) { .pair { grid-template-columns:1fr; } }
+    .slot { background:#080c14; border:1px solid var(--border); border-radius:10px; padding:.8rem; }
+    .slot img { width:100%; aspect-ratio:4/3; object-fit:cover; border-radius:6px; background:#05070c; }
+    .grid-scores { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:.75rem; margin-top:.75rem; }
+    .metric { background:#0d1320; border:1px solid var(--border); border-radius:8px; padding:.6rem .75rem; font-size:.84rem; }
+    .metric label { display:block; font-weight:600; margin-bottom:.35rem; }
+    .metric select { width:100%; background:#162033; color:var(--text); border:1px solid var(--border); border-radius:6px; padding:.35rem; }
+    .btn { background:#0ea5e9; color:#041019; border:none; border-radius:8px; padding:.6rem 1.1rem; font-weight:700; cursor:pointer; font-size:.9rem; }
+    .btn:hover { background:#38bdf8; }
+    pre { background:#060911; border:1px solid var(--border); border-radius:8px; padding:1rem; overflow:auto; font-size:.8rem; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>Blind Human 3D Evaluation: System A vs. System B</h1>
+    <p>Each prompt below pairs an anonymized <strong>code23d (EXTREME)</strong> render against an externally supplied <strong>Meshy AI</strong> render under identical lighting. Provenance (which side is A vs. B) stays hidden until you click <em>Reveal &amp; Export Scorecard</em>.</p>
+    <div class="notice">
+      <strong>Setup:</strong> Run <code>python benchmarks/meshy_comparison/run_code23d_suite.py --quality EXTREME --render</code>, place matching Meshy AI renders in <code>benchmarks/meshy_comparison/external_meshy/&lt;id&gt;/previews/perspective.png</code>, and serve the repo root with <code>python -m http.server 8000</code>.
+    </div>
+    <div id="cases"></div>
+    <button class="btn" id="exportBtn">Reveal Provenance &amp; Export Blind Evaluation JSON</button>
+    <pre id="output" style="display:none;margin-top:1rem;"></pre>
+  </div>
+  <script>
+    const DIMS = [
+      ['visual_craftsmanship', 'Visual Craftsmanship'],
+      ['prompt_adherence', 'Prompt Adherence'],
+      ['geometric_accuracy', 'Geometric Accuracy'],
+      ['surface_detail', 'Surface Detail'],
+      ['material_realism', 'Material Realism'],
+      ['editability', 'Editability'],
+      ['structural_integrity', 'Structural Integrity'],
+      ['export_compatibility', 'Export Compatibility']
+    ];
+    let assignments = [];
+
+    async function init() {
+      const res = await fetch('./prompts.json');
+      const data = await res.json();
+      const root = document.getElementById('cases');
+      assignments = data.cases.map((c) => {
+        const flip = Math.random() < 0.5;
+        return {
+          id: c.id,
+          category: c.category,
+          title: c.title,
+          prompt: c.prompt,
+          A: flip ? 'code23d' : 'meshy_ai',
+          B: flip ? 'meshy_ai' : 'code23d',
+          imgA: flip ? `./code23d_outputs/${c.id}/previews/perspective.png` : `./external_meshy/${c.id}/previews/perspective.png`,
+          imgB: flip ? `./external_meshy/${c.id}/previews/perspective.png` : `./code23d_outputs/${c.id}/previews/perspective.png`,
+        };
+      });
+
+      assignments.forEach((a, idx) => {
+        const card = document.createElement('section');
+        card.className = 'card';
+        card.innerHTML = `
+          <h2 style="margin:0 0 .25rem;font-size:1.15rem;">${idx + 1}. ${a.title} <span style="color:var(--accent);font-size:.82rem;">(${a.category})</span></h2>
+          <p style="font-size:.86rem;"><strong>Prompt:</strong> ${a.prompt}</p>
+          <div class="pair">
+            <div class="slot">
+              <div style="font-weight:700;margin-bottom:.4rem;">Candidate A</div>
+              <img src="${a.imgA}" alt="Candidate A">
+            </div>
+            <div class="slot">
+              <div style="font-weight:700;margin-bottom:.4rem;">Candidate B</div>
+              <img src="${a.imgB}" alt="Candidate B">
+            </div>
+          </div>
+          <div class="grid-scores">
+            ${DIMS.map(([key, label]) => `
+              <div class="metric">
+                <label>${label}</label>
+                <select data-case="${a.id}" data-dim="${key}">
+                  <option value="tie">Tie / Indistinguishable</option>
+                  <option value="A">Candidate A Better</option>
+                  <option value="B">Candidate B Better</option>
+                </select>
+              </div>
+            `).join('')}
+          </div>
+        `;
+        root.appendChild(card);
+      });
+    }
+
+    document.getElementById('exportBtn').addEventListener('click', () => {
+      const results = assignments.map((a) => {
+        const votes = {};
+        DIMS.forEach(([key]) => {
+          const sel = document.querySelector(`select[data-case="${a.id}"][data-dim="${key}"]`);
+          const choice = sel ? sel.value : 'tie';
+          votes[key] = choice === 'tie' ? 'tie' : (choice === 'A' ? a.A : a.B);
+        });
+        return { id: a.id, category: a.category, mapping: { A: a.A, B: a.B }, winners_by_dimension: votes };
+      });
+      const out = document.getElementById('output');
+      out.style.display = 'block';
+      out.textContent = JSON.stringify({ evaluated_at: new Date().toISOString(), results }, null, 2);
+    });
+
+    init();
+  </script>
+</body>
+</html>

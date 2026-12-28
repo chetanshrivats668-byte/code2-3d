@@ -1,0 +1,151 @@
+{
+  "version": "1.0.0",
+  "description": "Reproducible 12-asset benchmark suite testing geometry accuracy, visual quality, prompt adherence, export correctness, runtime, memory, and reproducibility.",
+  "evaluation_categories": [
+    "geometry_accuracy",
+    "visual_quality",
+    "prompt_adherence",
+    "export_correctness",
+    "runtime_seconds",
+    "memory_peak_mb",
+    "reproducibility"
+  ],
+  "benchmarks": [
+    {
+      "id": "B01_modern_office_chair",
+      "prompt": "Generate a modern ergonomic office chair with a 5-star caster base, pneumatic cylinder, contoured fabric seat, breathable backrest, and T-armrests. Export as GLB.",
+      "complexity": "medium",
+      "category": "furniture",
+      "usage": "game_static",
+      "expected_dims_m": [0.66, 0.64, 1.12],
+      "max_tris": 25000,
+      "required_formats": ["glb", "blend"],
+      "reference_example": "examples/modern_office_chair/source.py",
+      "mandatory_components": ["5_star_caster_base", "pneumatic_cylinder", "seat_cushion", "backrest", "armrests"]
+    },
+    {
+      "id": "B02_mechanical_gear",
+      "prompt": "Create a precision 24-tooth spur gear (module 4 mm, face width 18 mm) with raised hub, 20 mm bore, and 6 weight-reduction holes. Export GLB and watertight STL.",
+      "complexity": "medium",
+      "category": "mechanical-parts",
+      "usage": "mechanical_cad",
+      "expected_dims_m": [0.104, 0.104, 0.028],
+      "max_tris": 15000,
+      "required_formats": ["glb", "stl", "blend"],
+      "reference_example": "examples/mechanical_gear/source.py",
+      "mandatory_components": ["24_teeth", "central_hub", "bore", "6_lightening_holes"]
+    },
+    {
+      "id": "B03_futuristic_robot",
+      "prompt": "Model a futuristic humanoid service robot (1.70 m tall) with dark mechanical inner joints, white ceramic armor panels, and a glowing cyan optical visor.",
+      "complexity": "high",
+      "category": "robots",
+      "usage": "game_static",
+      "expected_dims_m": [0.55, 0.35, 1.70],
+      "max_tris": 45000,
+      "required_formats": ["glb", "blend"],
+      "mandatory_components": ["head_with_visor", "armored_torso", "articulated_arms", "articulated_legs", "stability_feet"]
+    },
+    {
+      "id": "B04_lowpoly_medieval_castle",
+      "prompt": "Build a low-poly medieval castle diorama on a rocky hill plinth with 4 corner towers, crenellated curtain walls, gatehouse arch, central keep, and stylized pine trees.",
+      "complexity": "high",
+      "category": "environments",
+      "usage": "game_static",
+      "expected_dims_m": [20.0, 20.0, 14.0],
+      "max_tris": 35000,
+      "required_formats": ["glb", "blend"],
+      "mandatory_components": ["terrain_plinth", "4_corner_towers", "curtain_walls", "gatehouse", "central_keep", "stylized_trees"]
+    },
+    {
+      "id": "B05_smartphone",
+      "prompt": "Create a realistic flagship smartphone (150 x 73 x 8.2 mm) with brushed titanium frame, glossy front glass, triple rear camera island, side buttons, and USB-C recess.",
+      "complexity": "medium",
+      "category": "electronics",
+      "usage": "render_hero",
+      "expected_dims_m": [0.073, 0.0082, 0.150],
+      "max_tris": 20000,
+      "required_formats": ["glb", "blend"],
+      "mandatory_components": ["rounded_metal_frame", "display_glass", "triple_camera_island", "side_buttons", "usbc_port"]
+    },
+    {
+      "id": "B06_procedural_tree",
+      "prompt": "Generate a deterministic procedural deciduous oak tree (7 m tall) with root flare, recursive tapered branches, and layered asymmetric foliage clusters using seed 42.",
+      "complexity": "medium",
+      "category": "plants",
+      "usage": "game_static",
+      "expected_dims_m": [5.5, 5.5, 7.0],
+      "max_tris": 30000,
+      "required_formats": ["glb", "blend"],
+      "mandatory_components": ["root_flare", "tapered_trunk", "recursive_branches", "asymmetric_canopy"]
+    },
+    {
+      "id": "B07_modern_bedroom",
+      "prompt": "Build an isometric cutaway modern bedroom (4.2 x 3.8 x 2.8 m) with 2 cutaway walls, recessed window, platform bed with pillows, nightstand with lamp, rug, and wardrobe.",
+      "complexity": "high",
+      "category": "architecture",
+      "usage": "render_hero",
+      "expected_dims_m": [4.2, 3.8, 2.8],
+      "max_tris": 50000,
+      "required_formats": ["glb", "blend"],
+      "mandatory_components": ["cutaway_walls_floor", "recessed_window", "platform_bed", "nightstand_lamp", "wardrobe"]
+    },
+    {
+      "id": "B08_sports_car",
+      "prompt": "Model a sleek mid-engine sports car (4.5 m long) with sculpted SubD body, 4 multi-spoke alloy wheels seated at Z=0, recessed wheel arches, tinted cabin glass, headlights, and rear diffuser.",
+      "complexity": "very_high",
+      "category": "vehicles",
+      "usage": "render_hero",
+      "expected_dims_m": [1.95, 4.50, 1.25],
+      "max_tris": 80000,
+      "required_formats": ["glb", "blend"],
+      "mandatory_components": ["sculpted_body", "4_wheels_with_rims", "cabin_glass", "headlights_taillights", "rear_diffuser"]
+    },
+    {
+      "id": "B09_mechanical_desk_lamp",
+      "prompt": "Build an articulated industrial desk lamp with weighted base, dual lower arm, mechanical clevis hinges, upper arm, hollow spun-metal shade, and warm emissive bulb.",
+      "complexity": "medium",
+      "category": "game-assets",
+      "usage": "game_static",
+      "expected_dims_m": [0.18, 0.36, 0.48],
+      "max_tris": 15000,
+      "required_formats": ["glb", "blend"],
+      "reference_example": "examples/desk_lamp/source.py",
+      "mandatory_components": ["weighted_base", "hinge_joints", "articulated_arms", "hollow_shade", "emissive_bulb"]
+    },
+    {
+      "id": "B10_parametric_storage_box",
+      "prompt": "Create a 3D-printable parametric storage box (140 x 95 x 48 mm, 2.4 mm walls) with an internal divider and a clearance-fitted lid (0.3 mm tolerance). Export watertight STL and GLB.",
+      "complexity": "low",
+      "category": "mechanical-parts",
+      "usage": "print_3d",
+      "expected_dims_m": [0.140, 0.095, 0.056],
+      "max_tris": 10000,
+      "required_formats": ["stl", "glb", "blend"],
+      "reference_example": "examples/parametric_storage_box/source.py",
+      "mandatory_components": ["hollow_box_body", "internal_divider", "clearance_fitted_lid"]
+    },
+    {
+      "id": "B11_stylized_spaceship",
+      "prompt": "Model a stylized sci-fi starfighter (8 m long) with sleek wedge fuselage, cockpit canopy, swept wings, dual engine nacelles with cyan emissive thrusters, and panel seams.",
+      "complexity": "high",
+      "category": "vehicles",
+      "usage": "game_static",
+      "expected_dims_m": [6.4, 8.0, 2.2],
+      "max_tris": 30000,
+      "required_formats": ["glb", "blend"],
+      "mandatory_components": ["fuselage", "cockpit_canopy", "swept_wings", "emissive_thrusters"]
+    },
+    {
+      "id": "B12_animated_mechanical_assembly",
+      "prompt": "Create a 2-gear animated meshing assembly (24-tooth driver and 12-tooth pinion rotating at 1:-2 ratio over 60 frames with linear looping interpolation) exported to animated GLB.",
+      "complexity": "high",
+      "category": "mechanical-parts",
+      "usage": "mechanical_cad",
+      "expected_dims_m": [0.16, 0.11, 0.04],
+      "max_tris": 25000,
+      "required_formats": ["glb", "blend"],
+      "mandatory_components": ["driver_gear_24t", "pinion_gear_12t", "mounting_baseplate", "synchronized_rotation_animation"]
+    }
+  ]
+}

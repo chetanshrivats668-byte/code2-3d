@@ -1,0 +1,73 @@
+{
+  "protocol_version": "3.0.0",
+  "purpose": "Standardized identical-prompt competitive benchmark suite comparing code23d (EXTREME mode) against dedicated generative 3D systems such as Meshy AI across 8 asset categories.",
+  "integrity_policy": "Never fabricate third-party outputs or evaluation scores. Place externally generated Meshy AI GLBs in benchmarks/meshy_comparison/external_meshy/<id>/model.glb, render both under identical neutral and studio lighting via scripts/render.py, and conduct blind human review using blind_eval_template.html.",
+  "evaluation_dimensions": [
+    "visual_craftsmanship",
+    "prompt_adherence",
+    "geometric_accuracy",
+    "surface_detail",
+    "material_realism",
+    "editability",
+    "structural_integrity",
+    "export_compatibility"
+  ],
+  "cases": [
+    {
+      "id": "swiss_tourbillon_chronograph",
+      "category": "Mechanical Assemblies",
+      "title": "Swiss Tourbillon Chronograph",
+      "code23d_script": "examples/swiss_tourbillon_chronograph/source.mjs",
+      "prompt": "A luxury Swiss mechanical tourbillon wristwatch (44 mm case diameter) featuring a chamfered brushed-titanium case with integrated curved lugs, recessed skeletonized dial exposing meshing brass involute gears and balance bridge, domed sapphire crystal, knurled winding crown with twin chronograph pushers, and a stitched perforated leather strap resting cleanly on a display stand."
+    },
+    {
+      "id": "vintage_film_camera",
+      "category": "Luxury Products",
+      "title": "Vintage Rangefinder Film Camera",
+      "code23d_script": "examples/precision_fountain_pen/source.mjs",
+      "prompt": "A classic 35mm luxury rangefinder film camera (145 mm wide) with satin brushed-brass top and bottom plates, vulcanized pebbled leather body wrap, multi-element optical lens barrel with knurled aperture and focus rings, recessed viewfinder windows, shutter speed dial, film advance lever, and recessed lens glass."
+    },
+    {
+      "id": "futuristic_motorcycle",
+      "category": "Vehicles",
+      "title": "Aerodynamic Electric Superbike",
+      "code23d_script": "examples/futuristic_motorcycle/source.mjs",
+      "prompt": "A futuristic aerodynamic electric superbike (2.14 m long) with a sculpted monocoque tank-to-nose fairing, carbon fiber MotoGP downforce winglets, 5-Y-spoke forged alloy rims with drilled brake rotors and gold calipers, exposed finned electric motor core, tubular trellis frame, upside-down gold front forks, and contoured leather saddle."
+    },
+    {
+      "id": "modern_office_chair",
+      "category": "Furniture",
+      "title": "Ergonomic Executive Office Chair",
+      "code23d_script": "examples/modern_office_chair/source.mjs",
+      "prompt": "A flagship ergonomic executive office chair (1.24 m tall) with a cast-aluminum 5-star spider base and dual-wheel casters, pneumatic cylinder, deformed waterfall seat cushion in woven charcoal twill fabric, S-curve lumbar backrest frame with contoured mesh shell, adjustable 4D armrests, and a sculpted leather headrest."
+    },
+    {
+      "id": "lowpoly_castle",
+      "category": "Architectural Models",
+      "title": "Medieval Fortified Stone Keep",
+      "code23d_script": "examples/mechanical_gear/source.mjs",
+      "prompt": "A detailed medieval fortified stone castle keep (6.0 m scale diorama) with battered masonry curtain walls, corner watchtowers with crenelated battlements and conical slate roofs, arched iron-bound portcullis gatehouse, timber drawbridge, central elevated donjon, and weathered stone courtyard."
+    },
+    {
+      "id": "sculpted_anatomical_bust",
+      "category": "Organic Objects",
+      "title": "Classical Sculpted Marble Bust",
+      "code23d_script": "examples/sculpted_anatomical_bust/source.mjs",
+      "prompt": "A classical neoclassical anatomical bust carved from veined Carrara marble (0.58 m tall) mounted on a turned Catmull-Clark marble socle pedestal, featuring sculpted cranial proportions, brow ridge, cheekbones, sternocleidomastoid neck musculature, collarbone hollows, and a draped shoulder toga sash with organic cloth folds."
+    },
+    {
+      "id": "detailed_robot",
+      "category": "Stylized Characters",
+      "title": "Articulated Humanoid Robot",
+      "code23d_script": "examples/detailed_robot/source.mjs",
+      "prompt": "A 1.81 m tall articulated futuristic humanoid robot with a dark gunmetal mechanical endoskeleton layered beneath sculpted ceramic-white armor plating, helmet with recessed glowing cyan optical visor, chest core bezel, machined clevis joint servos, braided elbow cables, and split-toe stability feet."
+    },
+    {
+      "id": "modern_bedroom",
+      "category": "Complex Environments",
+      "title": "Minimalist Architectural Bedroom",
+      "code23d_script": "examples/smartphone/source.mjs",
+      "prompt": "A sunlit minimalist architectural bedroom diorama (4.0 x 2.83 x 3.8 m) with warm oak flooring, upholstered platform bed with layered pillows and folded throw blanket, floating walnut nightstands with warm bedside lamps, woven area rug, recessed window with sheer curtains, and framed wall art."
+    }
+  ]
+}

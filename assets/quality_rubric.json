@@ -1,0 +1,72 @@
+{
+  "version": "1.0.0",
+  "default_weights": {
+    "prompt_alignment": 0.20,
+    "shape_and_silhouette": 0.20,
+    "proportions": 0.15,
+    "geometry_integrity": 0.15,
+    "materials_and_textures": 0.10,
+    "detail_quality": 0.10,
+    "optimization": 0.05,
+    "export_integrity": 0.05
+  },
+  "usage_profiles": {
+    "game_static": {
+      "prompt_alignment": 0.18,
+      "shape_and_silhouette": 0.18,
+      "proportions": 0.12,
+      "geometry_integrity": 0.15,
+      "materials_and_textures": 0.12,
+      "detail_quality": 0.08,
+      "optimization": 0.12,
+      "export_integrity": 0.05
+    },
+    "animated_character": {
+      "prompt_alignment": 0.18,
+      "shape_and_silhouette": 0.18,
+      "proportions": 0.14,
+      "geometry_integrity": 0.20,
+      "materials_and_textures": 0.10,
+      "detail_quality": 0.08,
+      "optimization": 0.07,
+      "export_integrity": 0.05
+    },
+    "mechanical_cad": {
+      "prompt_alignment": 0.15,
+      "shape_and_silhouette": 0.15,
+      "proportions": 0.25,
+      "geometry_integrity": 0.25,
+      "materials_and_textures": 0.05,
+      "detail_quality": 0.05,
+      "optimization": 0.02,
+      "export_integrity": 0.08
+    },
+    "print_3d": {
+      "prompt_alignment": 0.15,
+      "shape_and_silhouette": 0.15,
+      "proportions": 0.20,
+      "geometry_integrity": 0.35,
+      "materials_and_textures": 0.00,
+      "detail_quality": 0.05,
+      "optimization": 0.02,
+      "export_integrity": 0.08
+    },
+    "render_hero": {
+      "prompt_alignment": 0.20,
+      "shape_and_silhouette": 0.20,
+      "proportions": 0.15,
+      "geometry_integrity": 0.12,
+      "materials_and_textures": 0.15,
+      "detail_quality": 0.13,
+      "optimization": 0.02,
+      "export_integrity": 0.03
+    }
+  },
+  "hard_failure_conditions": [
+    "missing_mandatory_components",
+    "unreadable_or_empty_export",
+    "incorrect_mandatory_dimensions",
+    "broken_geometry_for_usage"
+  ],
+  "pass_threshold": 0.75
+}

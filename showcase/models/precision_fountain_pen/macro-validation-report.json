@@ -1,0 +1,70 @@
+{
+  "file": "C:\\Users\\jigar\\OneDrive\\Documents\\Code2model\\code23d\\benchmarks\\closeup_benchmark\\after\\precision_fountain_pen\\model.glb",
+  "file_size_kb": 6892.52,
+  "passed_objective_macro_gates": true,
+  "objective_gates": {
+    "no_nan_positions": true,
+    "low_degenerate_triangles": true,
+    "all_primitives_have_normals": true,
+    "valid_unit_normals": true,
+    "consistent_face_winding": true,
+    "all_primitives_have_uvs": true,
+    "low_curved_faceting": true
+  },
+  "geometry": {
+    "total_primitives": 31,
+    "total_triangles": 20392,
+    "total_surface_area_m2": 0.0424,
+    "degenerate_triangles": 96,
+    "degenerate_ratio": 0.004708,
+    "nan_positions": 0,
+    "curved_edges_checked": 16345,
+    "faceted_curved_edges_gt_18deg": 607,
+    "faceted_curved_ratio": 0.0371,
+    "mean_curved_dihedral_deg": 10.43,
+    "p95_curved_dihedral_deg": 16.35
+  },
+  "shading": {
+    "primitives_missing_normals": 0,
+    "invalid_normals": 0,
+    "inverted_winding_triangles": 0,
+    "inverted_winding_ratio": 0.0
+  },
+  "uv_and_texel": {
+    "primitives_missing_uvs": 0,
+    "degenerate_uv_triangles": 0,
+    "uv_scale_p95_p05_ratio": 476.823,
+    "texel_density_median_px_per_m": 52104.6,
+    "texel_density_p05_px_per_m": 935.3,
+    "texel_density_p95_px_per_m": 444162.5,
+    "texel_density_p95_p05_ratio": 474.888
+  },
+  "materials_and_textures": {
+    "material_count": 7,
+    "materials_with_base_color_map": 3,
+    "materials_with_normal_map": 5,
+    "materials_with_metallic_roughness_map": 5,
+    "materials_with_ao_map": 2,
+    "embedded_image_count": 14,
+    "embedded_image_resolutions": [
+      "1024x1024",
+      "512x512"
+    ],
+    "min_image_dim": 512,
+    "max_image_dim": 1024,
+    "gltf_extensions_used": [
+      "KHR_materials_clearcoat",
+      "KHR_materials_anisotropy",
+      "KHR_materials_ior",
+      "KHR_materials_specular",
+      "KHR_materials_transmission",
+      "KHR_materials_volume",
+      "KHR_materials_iridescence"
+    ]
+  },
+  "objective_findings": [],
+  "subjective_artistic_evaluation": {
+    "status": "manual_visual_inspection_required",
+    "note": "Objective macro checks verify geometry, normals, UVs, texel density, and glTF PBR compatibility only. Artistic quality, silhouette craftsmanship, and material realism must be evaluated via visual inspection of full, 2x, 4x, 8x macro, grazing-light, normal, and UV-checker renders \u2014 never fabricated scores."
+  }
+}

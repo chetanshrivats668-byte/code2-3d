@@ -1,0 +1,14 @@
+{
+  "name": "code23d",
+  "version": "3.1.0",
+  "description": "Turn any coding agent into a 3D artist using Three.js and Python — no Blender required.",
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "doctor": "python scripts/doctor.py",
+    "test": "python -m unittest discover -s tests -v"
+  },
+  "dependencies": {
+    "three": "^0.170.0"
+  }
+}

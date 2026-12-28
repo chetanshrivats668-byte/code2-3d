@@ -1,0 +1,10 @@
+# Core Python runtime dependencies (lightweight, cross-platform)
+numpy>=1.24.0
+Pillow>=10.0.0
+playwright>=1.45.0
+
+# Optional Python computational geometry & CAD packages
+# trimesh>=4.0.0
+# manifold3d>=2.5.0
+# scipy>=1.11.0
+# pytest>=8.0.0

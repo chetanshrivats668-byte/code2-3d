@@ -1,0 +1,71 @@
+{
+  "file": "C:\\Users\\jigar\\OneDrive\\Documents\\Code2model\\code23d\\benchmarks\\closeup_benchmark\\after\\futuristic_motorcycle\\model.glb",
+  "file_size_kb": 27601.53,
+  "passed_objective_macro_gates": true,
+  "objective_gates": {
+    "no_nan_positions": true,
+    "low_degenerate_triangles": true,
+    "all_primitives_have_normals": true,
+    "valid_unit_normals": true,
+    "consistent_face_winding": true,
+    "all_primitives_have_uvs": true,
+    "low_curved_faceting": true
+  },
+  "geometry": {
+    "total_primitives": 101,
+    "total_triangles": 154000,
+    "total_surface_area_m2": 9.77926,
+    "degenerate_triangles": 0,
+    "degenerate_ratio": 0.0,
+    "nan_positions": 0,
+    "curved_edges_checked": 132730,
+    "faceted_curved_edges_gt_18deg": 59,
+    "faceted_curved_ratio": 0.0004,
+    "mean_curved_dihedral_deg": 8.58,
+    "p95_curved_dihedral_deg": 14.98
+  },
+  "shading": {
+    "primitives_missing_normals": 0,
+    "invalid_normals": 0,
+    "inverted_winding_triangles": 0,
+    "inverted_winding_ratio": 0.0
+  },
+  "uv_and_texel": {
+    "primitives_missing_uvs": 0,
+    "degenerate_uv_triangles": 0,
+    "uv_scale_p95_p05_ratio": 4.572,
+    "texel_density_median_px_per_m": 994.5,
+    "texel_density_p05_px_per_m": 512.0,
+    "texel_density_p95_px_per_m": 3936.9,
+    "texel_density_p95_p05_ratio": 7.689
+  },
+  "materials_and_textures": {
+    "material_count": 9,
+    "materials_with_base_color_map": 4,
+    "materials_with_normal_map": 5,
+    "materials_with_metallic_roughness_map": 5,
+    "materials_with_ao_map": 3,
+    "embedded_image_count": 17,
+    "embedded_image_resolutions": [
+      "1024x1024",
+      "512x512"
+    ],
+    "min_image_dim": 512,
+    "max_image_dim": 1024,
+    "gltf_extensions_used": [
+      "KHR_materials_ior",
+      "KHR_materials_specular",
+      "KHR_materials_clearcoat",
+      "KHR_materials_anisotropy",
+      "KHR_materials_transmission",
+      "KHR_materials_volume",
+      "KHR_materials_iridescence",
+      "KHR_materials_emissive_strength"
+    ]
+  },
+  "objective_findings": [],
+  "subjective_artistic_evaluation": {
+    "status": "manual_visual_inspection_required",
+    "note": "Objective macro checks verify geometry, normals, UVs, texel density, and glTF PBR compatibility only. Artistic quality, silhouette craftsmanship, and material realism must be evaluated via visual inspection of full, 2x, 4x, 8x macro, grazing-light, normal, and UV-checker renders \u2014 never fabricated scores."
+  }
+}
